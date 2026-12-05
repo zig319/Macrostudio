@@ -113,4 +113,4 @@ This includes saved macros, key bindings, start/stop settings, keyboard layouts,
 
 ## License
 
-No license file is currently included. Choose and add a `LICENSE` file before publishing if you want to grant others permission to use, modify, or redistribute the project.
+No license is currently included
