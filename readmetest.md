@@ -1,20 +1,3 @@
-# MacroStudio
-
-MacroStudio is a Windows desktop app for creating keyboard and mouse macros, assigning them to inputs, and customizing the on-screen keyboard layout. It includes a compact binding window and a separate macro editor.
-
-> MacroStudio is an independent project and is not affiliated with Keyran. It does not include Keyran's driver; playback uses software-generated input through Windows and Python input libraries. Some applications may block or ignore synthetic input.
-
-## Features
-
-- Create, edit, save, import, and run macros.
-- Bind macros to keyboard keys and mouse buttons, including side buttons and the scroll wheel.
-- Enable or disable background bindings from the app or with a configurable global shortcut. The default shortcut is **Ctrl+Shift+F8**.
-- Record keyboard input, with an option to include mouse movement. Recordings stop when you press **Esc** and can use measured or fixed delays.
-- Add delays, text, mouse actions, repeat blocks, and an in-macro `Stop` command.
-- Import plain-text macros and common Keyran `.amc` commands, including `Goto` and `Stop`. Unsupported `.amc` commands are reported rather than silently skipped.
-- Customize the binding and editor keyboard layouts independently. Move and resize sections; add, reposition, resize, or remove layout buttons; save presets and use undo/redo.
-- Save macros, bindings, and layouts locally—no account or cloud service is required.
-
 ## Download
 
 For a prebuilt Windows application, download the `.exe` from the project's **Releases** page. No separate Python installation is needed to run a release build.
