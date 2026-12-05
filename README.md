@@ -41,7 +41,9 @@ If PowerShell prevents environment activation, install the packages with the vir
 
 ## Build the Windows executable
 
-Install PyInstaller into the same environment. For a versioned release build, run this from the project directory and describe the changes:
+On Windows, run `build.bat` from File Explorer or Command Prompt. It creates a project-local `.venv` with Python 3.14, installs `keyboard`, `mouse`, and PyInstaller there if needed, then builds `dist\MacroStudio.exe`.
+
+To build manually, install PyInstaller into the same Python environment as the app. Run this from the project directory and describe the changes:
 
 ```powershell
 python -m pip install pyinstaller
@@ -92,7 +94,7 @@ Repeat 3
 EndRepeat
 ```
 
-`Goto` jumps to a 1-based command position and continues running from there. A `Stop` ends playback when execution reaches it, including after a jump. For example, this jumps to `Text reached`, then stops before the last command:
+`Goto` jumps to a 1-based command position once per pass through the macro. If execution returns to that same `Goto`, it continues with the next command instead of jumping again. A `Stop` ends playback when execution reaches it, including after a jump. For example, this jumps to `Text reached`, then reaches `Stop` on the second pass and ends before the last command:
 
 ```text
 Goto 3
@@ -125,6 +127,7 @@ MacroStudio stores its configuration under:
 This includes saved macros, key bindings, start/stop settings, keyboard layouts, and layout presets. Back up this folder if you want to keep your configuration when moving to another PC.
 
 ## License
+
 MIT License
 
 Copyright (c) [2026] [zig319]
