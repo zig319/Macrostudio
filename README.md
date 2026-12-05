@@ -10,8 +10,8 @@ MacroStudio is a Windows desktop app for creating keyboard and mouse macros, ass
 - Bind macros to keyboard keys and mouse buttons, including side buttons and the scroll wheel.
 - Enable or disable background bindings from the app or with a configurable global shortcut. The default shortcut is **Ctrl+Shift+F8**.
 - Record keyboard input, with an option to include mouse movement. Recordings stop when you press **Esc** and can use measured or fixed delays.
-- Add delays, text, mouse actions, and repeat blocks in the macro editor.
-- Import plain-text macros and common Keyran `.amc` commands. Unsupported `.amc` commands are reported rather than silently skipped.
+- Add delays, text, mouse actions, repeat blocks, and an in-macro `Stop` command.
+- Import plain-text macros and common Keyran `.amc` commands, including `Goto` and `Stop`. Unsupported `.amc` commands are reported rather than silently skipped.
 - Customize the binding and editor keyboard layouts independently. Move and resize sections; add, reposition, resize, or remove layout buttons; save presets and use undo/redo.
 - Save macros, bindings, and layouts locally—no account or cloud service is required.
 
@@ -41,20 +41,20 @@ If PowerShell prevents environment activation, install the packages with the vir
 
 ## Build the Windows executable
 
-Install PyInstaller into the same environment, then build from the project directory:
+Install PyInstaller into the same environment. For a versioned release build, run this from the project directory and describe the changes:
 
 ```powershell
 python -m pip install pyinstaller
-python -m PyInstaller --noconfirm --clean MacroStudio-Background-Bindings.spec
+python build_release.py --change "Describe the changes"
 ```
 
-The executable is written to:
+The latest executable is always written to:
 
 ```text
-dist\MacroStudio-Background-Bindings.exe
+dist\MacroStudio.exe
 ```
 
-Keep `MacroStudio.ico` beside the spec file when building; it supplies the red **M** application icon.
+Each build archives the previous executable under `dist\Previous Versions`. `1` is the newest archived build, `2` the one before it, and `3` the oldest retained. The change description is stored in each archive filename. Close MacroStudio before building so Windows can replace the executable. Keep `MacroStudio.ico` beside the spec file; it supplies the red **M** application icon.
 
 ## Quick start
 
@@ -62,8 +62,8 @@ Keep `MacroStudio.ico` beside the spec file when building; it supplies the red *
 2. Open the macro editor, create a macro, and enter commands—or use **Record**.
 3. Optionally select **Include mouse movement** before recording. Press **Esc** to finish.
 4. Save the macro, return to the binding window, choose it from the macro list, and click **Bind**.
-5. Click **Enable bindings** to activate your assignments. Use the header shortcut field to change the global enable/disable shortcut.
-6. In the editor, click **Start** to run the selected macro and **Stop** to interrupt it.
+5. Click **Enable bindings** to activate your assignments. Use the header shortcut field to change the global enable/disable shortcut. Disabling bindings also stops a running macro and releases held inputs.
+6. In the editor, click **Start** to run the selected macro and **Stop** to interrupt it. Use **Insert Stop** in Edit Tools to add a `Stop` command that ends playback at that point.
 
 The **Fixed record delay** option uses the delay value beside it between recorded events. With it off, event timing is recorded from the input timestamps.
 
@@ -79,6 +79,7 @@ Delay 50 120
 MouseMoveRelative 0 4
 Wheel down 2
 Text Example text
+Stop
 ```
 
 Repeat a block a set number of times with:
@@ -91,11 +92,23 @@ Repeat 3
 EndRepeat
 ```
 
+`Goto` jumps to a 1-based command position and continues running from there. A `Stop` ends playback when execution reaches it, including after a jump. For example, this jumps to `Text reached`, then stops before the last command:
+
+```text
+Goto 3
+Text skipped
+Text reached
+Stop
+Text after Stop
+```
+
 The editor also supports mouse button down/up commands, absolute `MouseMove x y`, and `Wheel up` / `Wheel down`. Macro playback is software-generated input; it is not guaranteed to work in every application.
 
 ## Importing `.amc` files
 
-Use **Import** in the macro editor and select a `.amc` file. MacroStudio converts supported Keyran commands into its own command sequence—for example, `Delay 1 s` becomes `Delay 1000`, and `MoveR x y` becomes relative mouse movement. Keyran macro dialects can vary; if a command is unsupported, the import error identifies it and its source line.
+Use **Import** in the macro editor and select a `.amc` file, or open a `.amc` file with MacroStudio from File Explorer. When MacroStudio is already running, opening another macro sends it to that window and imports it into the editor. To make double-click open `.amc` files this way, use Windows **Open with** and choose the MacroStudio executable.
+
+MacroStudio converts supported Keyran commands into its own command sequence—for example, `Delay 1 s` becomes `Delay 1000`, `MoveR x y` becomes relative mouse movement, and `Goto n` jumps to the corresponding 1-based command position in the imported macro. Imported `Stop` commands end playback when execution reaches them, including after a `Goto`. Keyran macro dialects can vary; if a command is unsupported, the import error identifies it and its source line.
 
 ## Layout editing
 
@@ -113,4 +126,4 @@ This includes saved macros, key bindings, start/stop settings, keyboard layouts,
 
 ## License
 
-No license is currently included
+No license
