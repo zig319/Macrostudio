@@ -1,0 +1,2 @@
+# Macrostudio
+A macro manager
